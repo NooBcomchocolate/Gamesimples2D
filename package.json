@@ -1,0 +1,24 @@
+{
+  "name": "vigilia-do-abismo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc --noEmit && vite build && node scripts/standalone.mjs",
+    "preview": "vite preview --host 0.0.0.0",
+    "test": "tsx scripts/verificar.ts",
+    "test:browser": "node scripts/navegador.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^24.3.0",
+    "playwright-core": "^1.57.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.2.4"
+  },
+  "dependencies": {
+    "@fontsource-variable/cinzel": "^5.2.8",
+    "@fontsource-variable/inter": "^5.2.8"
+  }
+}

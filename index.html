@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#111018" />
+  <meta name="description" content="Uma vigília de vinte ondas em uma arena tomada pelo Abismo. Escolha sua classe, forje uma build e derrote o Arauto." />
+  <title>Vigília do Abismo</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="bar-inner">
+      <button id="brand" class="brand" aria-label="Vigília do Abismo, menu principal">
+        <span class="sigil" aria-hidden="true"><i>✦</i></span>
+        <span class="brand-text">Vigília <span>do Abismo</span></span>
+      </button>
+      <nav aria-label="Menu do jogo">
+        <button id="records" class="nav-button"><span aria-hidden="true" class="nav-icon">♜</span><span>Recordes</span></button>
+        <button id="settings" class="nav-button"><span aria-hidden="true" class="nav-icon">⚙</span><span>Configurações</span></button>
+      </nav>
+      <span data-fullscreen-status class="fullscreen-status" role="status"></span>
+    </div>
+  </header>
+  <main id="menu">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-art"></div>
+      <div class="hero-inner wrap">
+        <p class="eyebrow"><span aria-hidden="true">✦</span> Roguelike de arena</p>
+        <h1 id="hero-title">Vigília do <em>Abismo</em></h1>
+        <p class="hero-lead">Sobreviva a 20 ondas e derrote o Arauto do Abismo. Depois, leve sua build para a Run Infinita.</p>
+      </div>
+    </section>
+    <section class="choose wrap" aria-labelledby="class-title">
+      <div class="section-head">
+        <div>
+          <h2 id="class-title">Escolha sua classe</h2>
+        </div>
+        <button id="resume" class="secondary resume" hidden></button>
+      </div>
+      <p id="save-notice" class="notice" role="status" hidden></p>
+      <div id="classes" class="class-grid" role="group" aria-label="Classes"></div>
+      <div class="launch">
+        <div class="selection">
+          <span id="selection-icon" class="selection-icon" aria-hidden="true">⚔</span>
+          <div><strong id="selection-name">Guerreiro</strong><span id="selection-ability">Ruptura</span></div>
+        </div>
+        <div class="launch-buttons">
+          <button id="custom" class="secondary">Modo Custom</button>
+          <button id="start" class="primary">Iniciar vigília <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+      <footer id="menu-keys" class="controls-legend" aria-label="Controles">
+        <span><kbd>WASD</kbd> <kbd>↑↓←→</kbd> Mover</span>
+        <span><kbd>Mouse</kbd> Mirar</span>
+        <span><kbd>Clique</kbd> <kbd>Espaço</kbd> Atacar</span>
+        <span><kbd>Q</kbd> Habilidade</span>
+        <span><kbd>Shift</kbd> Esquivar</span>
+        <span><kbd>Esc</kbd> Pausar</span>
+      </footer>
+    </section>
+  </main>
+  <main id="game" class="game wrap" hidden>
+    <div class="battle-header">
+      <div class="wave-identity">
+        <p class="eyebrow" id="mode-label">Campanha</p>
+        <h1 id="wave-label">Onda 01 <small>/ 20</small></h1>
+      </div>
+      <div class="wave-objective"><strong id="wave-title"></strong><span id="objective-label"></span></div>
+      <div class="battle-right"><div class="enemy-count"><span aria-hidden="true">♜</span><strong id="remaining">0</strong><span>Restantes</span></div><button id="pause" class="icon-button" aria-label="Pausar"><span class="pause-bars" aria-hidden="true"></span></button></div>
+    </div>
+    <section class="arena-frame" aria-label="Arena da vigília">
+      <canvas id="arena" aria-label="Arena de combate vista de cima"></canvas>
+      <div class="arena-overlay">
+        <div class="vital">
+          <div class="vital-title"><span id="vital-icon" aria-hidden="true"></span><strong id="vital-name"></strong><span id="health-text"></span></div>
+          <div id="health-meter" class="health-track" role="meter" aria-label="Vida"><div id="health-fill"></div></div>
+          <span id="shield" class="shield" hidden></span>
+        </div>
+        <div id="boss" class="boss-hud" hidden>
+          <div><strong id="boss-name"></strong><span id="boss-phase"></span></div>
+          <div id="boss-track" class="boss-track" role="meter" aria-label="Vida do chefe"><div id="boss-fill"></div></div>
+          <p id="boss-pattern"></p>
+        </div>
+        <div id="condition" class="condition" hidden><span aria-hidden="true">✧</span> <span id="condition-label"></span></div>
+        <div id="wave-banner" class="wave-banner" aria-hidden="true"></div>
+        <div id="joystick" class="joystick" aria-hidden="true" hidden><div class="joystick-knob"></div></div>
+        <div class="actions">
+          <button id="attack-action" class="action attack-action" tabindex="-1" aria-label="Ataque básico"><span class="action-fill"></span><span class="action-icon"></span><span class="action-key">Espaço</span><span class="action-name">Atacar</span></button>
+          <button id="skill-action" class="action" aria-label="Habilidade"><span class="action-fill"></span><span class="action-icon"></span><span class="action-key">Q</span><span class="action-name">Habilidade</span></button>
+          <button id="dodge-action" class="action" aria-label="Esquivar"><span class="action-fill"></span><span class="action-icon">↝</span><span class="action-key">Shift</span><span class="action-name">Esquivar</span></button>
+        </div>
+      </div>
+    </section>
+    <div class="battle-footer"><span><span class="footer-diamond" aria-hidden="true">◇</span> <span id="battle-tip" role="status"></span></span><span id="run-time"></span></div>
+  </main>
+  <dialog id="modal" aria-labelledby="modal-title"><div id="modal-inner"></div></dialog>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
